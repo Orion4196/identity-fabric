@@ -6,11 +6,13 @@ import {
   RotateCcw,
   Sparkles,
   Award,
+  PlayCircle,
 } from 'lucide-react';
 import { useTenant } from '../../context/TenantStateContext';
 
 interface TopBarProps {
   onOpenMobileMenu: () => void;
+  onOpenExplainer: () => void;
 }
 
 const MODULE_TITLES: Record<string, string> = {
@@ -23,7 +25,7 @@ const MODULE_TITLES: Record<string, string> = {
   syslog: 'System Log Inspector & Senior Manager Mastery Labs',
 };
 
-export const TopBar: React.FC<TopBarProps> = ({ onOpenMobileMenu }) => {
+export const TopBar: React.FC<TopBarProps> = ({ onOpenMobileMenu, onOpenExplainer }) => {
   const {
     activeModule,
     theme,
@@ -87,6 +89,17 @@ export const TopBar: React.FC<TopBarProps> = ({ onOpenMobileMenu }) => {
           <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400">
             {state.completedLabs.length}/8
           </span>
+        </button>
+
+        {/* Watch Explainer Button */}
+        <button
+          type="button"
+          onClick={onOpenExplainer}
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-[#007DC1] hover:bg-[#0066A1] text-white shadow-xs transition-colors"
+          title="Watch interactive explainer for this module"
+        >
+          <PlayCircle className="w-3.5 h-3.5" />
+          <span className="hidden sm:inline">Help / Explainer</span>
         </button>
 
         {/* Explain Mode Toggle */}

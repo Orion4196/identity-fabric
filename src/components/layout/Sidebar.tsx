@@ -9,6 +9,7 @@ import {
   TerminalSquare,
   X,
   Building2,
+  PlayCircle,
 } from 'lucide-react';
 import { useTenant } from '../../context/TenantStateContext';
 import type { ModuleId } from '../../types/iam';
@@ -25,9 +26,10 @@ interface NavItem {
 interface SidebarProps {
   mobileOpen: boolean;
   onClose: () => void;
+  onOpenHelp: () => void;
 }
 
-export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onClose }) => {
+export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onClose, onOpenHelp }) => {
   const { activeModule, setActiveModule, kris, state } = useTenant();
 
   const activeThreats = state.threatEvents.filter((t) => !t.contained).length;
@@ -179,6 +181,28 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onClose }) => {
           );
         })}
       </nav>
+
+      {/* Help & Explainer Videos Button */}
+      <div className="px-2.5 pb-2">
+        <button
+          type="button"
+          onClick={() => {
+            onOpenHelp();
+            onClose();
+          }}
+          className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg bg-[#007DC1]/15 hover:bg-[#007DC1]/25 border border-[#007DC1]/40 text-sky-200 transition-colors"
+        >
+          <PlayCircle className="w-4 h-4 text-sky-400 shrink-0" />
+          <div className="text-left min-w-0">
+            <div className="text-xs font-bold text-white leading-tight truncate">
+              Help &amp; Explainer Videos
+            </div>
+            <div className="text-[10px] text-sky-300 truncate">
+              8 guided walkthroughs + audio
+            </div>
+          </div>
+        </button>
+      </div>
 
       {/* Footer Info */}
       <div className="px-4 py-3 border-t border-slate-800/80 text-[11px] text-slate-400 space-y-1">

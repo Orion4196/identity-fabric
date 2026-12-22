@@ -3,6 +3,9 @@ import { CheckCircle2, AlertTriangle, XCircle, Info } from 'lucide-react';
 import { Sidebar } from './Sidebar';
 import { TopBar } from './TopBar';
 import { useTenant } from '../../context/TenantStateContext';
+import { ModuleGuideBanner } from '../common/ModuleGuideBanner';
+import { ExplainerModal } from '../common/ExplainerModal';
+import type { ExplainerId } from '../../data/explainersData';
 
 interface AppShellProps {
   children: React.ReactNode;
@@ -10,7 +13,14 @@ interface AppShellProps {
 
 export const AppShell: React.FC<AppShellProps> = ({ children }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const { toast } = useTenant();
+  const [explainerOpen, setExplainerOpen] = useState(false);
+  const [explainerId, setExplainerId] = useState<ExplainerId>('intro');
+  const { toast, activeModule } = useTenant();
+
+  const openExplainer = (id: ExplainerId) => {
+    setExplainerId(id);
+    setExplainerOpen(true);
+  };
 
   const toastStyles = {
     success: 'bg-emerald-600 text-white border-emerald-500',
@@ -28,15 +38,32 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
 
   return (
     <div className="flex h-screen overflow-hidden bg-slate-50 dark:bg-[#0F131A]">
-      <Sidebar mobileOpen={mobileOpen} onClose={() => setMobileOpen(false)} />
+      <Sidebar
+        mobileOpen={mobileOpen}
+        onClose={() => setMobileOpen(false)}
+        onOpenHelp={() => openExplainer('intro')}
+      />
 
       <div className="flex flex-col flex-1 min-w-0 overflow-hidden">
-        <TopBar onOpenMobileMenu={() => setMobileOpen(true)} />
+        <TopBar
+          onOpenMobileMenu={() => setMobileOpen(true)}
+          onOpenExplainer={() => openExplainer(activeModule)}
+        />
 
         <main className="flex-1 overflow-y-auto px-4 lg:px-6 py-5 print-area">
-          <div className="mx-auto max-w-7xl">{children}</div>
+          <div className="mx-auto max-w-7xl">
+            <ModuleGuideBanner onOpenExplainer={openExplainer} />
+            {children}
+          </div>
         </main>
       </div>
+
+      {/* Interactive Explainer Video-Style Studio */}
+      <ExplainerModal
+        open={explainerOpen}
+        initialExplainerId={explainerId}
+        onClose={() => setExplainerOpen(false)}
+      />
 
       {/* Live Toast Feedback */}
       {toast && (
